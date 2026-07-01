@@ -46,9 +46,13 @@ export default function Home() {
 
   async function handleCopy() {
     if (!output) return;
-    await navigator.clipboard.writeText(output);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 1500);
+    try {
+      await navigator.clipboard.writeText(output);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1500);
+    } catch {
+      setError('Could not copy to clipboard, please copy manually.');
+    }
   }
 
   function handleSwap() {
@@ -71,6 +75,7 @@ export default function Home() {
           dir={inputDir}
           value={input}
           onChange={(e) => setInput(e.target.value)}
+          disabled={loading}
         />
 
         <button
