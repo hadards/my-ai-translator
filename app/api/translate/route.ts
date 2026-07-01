@@ -11,7 +11,8 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: 'Invalid JSON body' }, { status: 400 });
   }
 
-  const text = body.text?.trim();
+  const rawText = body.text;
+  const text = typeof rawText === 'string' ? rawText.trim() : '';
   if (!text) {
     return NextResponse.json({ error: 'Text is required' }, { status: 400 });
   }

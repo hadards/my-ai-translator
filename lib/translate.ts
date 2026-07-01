@@ -45,11 +45,13 @@ export async function translateWithFallback(
 ): Promise<string> {
   try {
     return await providers.gemini(prompt);
-  } catch {
+  } catch (geminiError) {
     try {
       return await providers.groq(prompt);
-    } catch {
-      throw new Error('Translation service is temporarily unavailable, please try again');
+    } catch (groqError) {
+      throw new Error('Translation service is temporarily unavailable, please try again', {
+        cause: { geminiError, groqError },
+      });
     }
   }
 }
